@@ -12,6 +12,13 @@ import type {
 const SEARCH_URL = "https://sitn.ne.ch/search?partitionlimit=10&limit=1000&query=";
 const INTERSECTION_URL = "https://sitn.ne.ch/apps/action_sociale/intersection";
 
+// Static, trusted icon markup (Bootstrap Icons). Never interpolate data into these.
+const ICON_DIRECTIONS = `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-sign-turn-right" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8.5A2.5 2.5 0 0 1 7.5 6H9V4.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L9.41 8.658A.25.25 0 0 1 9 8.466V7H7.5A1.5 1.5 0 0 0 6 8.5V11H5z"/><path fill-rule="evenodd" d="M6.95.435c.58-.58 1.52-.58 2.1 0l6.515 6.516c.58.58.58 1.519 0 2.098L9.05 15.565c-.58.58-1.519.58-2.098 0L.435 9.05a1.48 1.48 0 0 1 0-2.098zm1.4.7a.495.495 0 0 0-.7 0L1.134 7.65a.495.495 0 0 0 0 .7l6.516 6.516a.495.495 0 0 0 .7 0l6.516-6.516a.495.495 0 0 0 0-.7L8.35 1.134Z"/></svg>`;
+const ICON_PHONE = `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-telephone" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.6 17.6 0 0 0 4.168 6.608 17.6 17.6 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.68.68 0 0 0-.58-.122l-2.19.547a1.75 1.75 0 0 1-1.657-.459L5.482 8.062a1.75 1.75 0 0 1-.46-1.657l.548-2.19a.68.68 0 0 0-.122-.58zM1.884.511a1.745 1.745 0 0 1 2.612.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.68.68 0 0 0 .178.643l2.457 2.457a.68.68 0 0 0 .644.178l2.189-.547a1.75 1.75 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.6 18.6 0 0 1-7.01-4.42 18.6 18.6 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877z"/></svg>`;
+const ICON_ENVELOPE = `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-envelope" viewBox="0 0 16 16" aria-hidden="true"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.383-4.708 2.825L15 11.105zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741M1 11.105l4.708-2.897L1 5.383z"/></svg>`;
+const ICON_INFO = `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-info-circle" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/><path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0"/></svg>`;
+const ICON_FILE = `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-file-earmark-text" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 7a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1zM5 9.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5"/><path d="M9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.5zm0 1v2A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z"/></svg>`;
+
 class SitnGsrSearch extends HTMLElement {
   private shadow: ShadowRoot;
   private searchInput!: HTMLInputElement;
@@ -22,6 +29,8 @@ class SitnGsrSearch extends HTMLElement {
   private clearButton!: HTMLButtonElement;
   private searchTimeout: number | null = null;
   private abortController: AbortController | null = null;
+  // Bound once so the same reference can be removed in disconnectedCallback
+  private readonly boundDocumentClick = this.handleDocumentClick.bind(this);
 
   constructor() {
     super();
@@ -111,8 +120,11 @@ class SitnGsrSearch extends HTMLElement {
       "click",
       this.handleClearClick.bind(this)
     );
+  }
+
+  connectedCallback(): void {
     // Close dropdown when clicking outside
-    document.addEventListener("click", this.handleDocumentClick.bind(this));
+    document.addEventListener("click", this.boundDocumentClick);
   }
 
   private handleSearchInput(event: Event): void {
@@ -207,6 +219,10 @@ class SitnGsrSearch extends HTMLElement {
           Accept: "application/json",
         },
       });
+
+      if (!response.ok) {
+        throw new Error(`Search request failed: HTTP ${response.status}`);
+      }
 
       const data: FTSSearchResponse = await response.json();
 
@@ -303,6 +319,10 @@ class SitnGsrSearch extends HTMLElement {
       body: JSON.stringify(pointFeatureCollection),
     });
 
+    if (!response.ok) {
+      throw new Error(`Intersection request failed: HTTP ${response.status}`);
+    }
+
     const data: IntersectionResponse = await response.json();
 
     if (data.features.length === 0) {
@@ -329,10 +349,11 @@ class SitnGsrSearch extends HTMLElement {
       adresse: properties.adresse.split(" - ")[0] || properties.adresse,
       localite: properties.adresse.split(" - ")[1] || "",
       google_maps: properties.google_maps || "",
+      demande: "https://www.ne.ch/iDPS",
     };
 
-    const hasValidInfo = Object.values(officeInfo).some(
-      (value) => value && value.trim() !== ""
+    const hasValidInfo = Object.entries(officeInfo).some(
+      ([key, value]) => key !== "demande" && value && value.trim() !== ""
     );
 
     if (!hasValidInfo) {
@@ -342,74 +363,76 @@ class SitnGsrSearch extends HTMLElement {
       return;
     }
 
-    this.officeCard.innerHTML = `
-      <h3>${officeInfo.nom_gsr || "Guichet social régional"}</h3>
-      <div class="office-info">
-        <div class="flex">
-          <div class="info-value">${this.escapeHtml(officeInfo.adresse)}<br>
-            ${this.escapeHtml(officeInfo.localite)}<br>
-          </div>
-          <div class="info-value">
-            <a href="${this.escapeHtml(officeInfo.google_maps)}" target="_blank" rel="noopener noreferrer">
-              <span class="icon">
-                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-sign-turn-right" viewBox="0 0 16 16" aria-hidden="true">
-                  <path d="M5 8.5A2.5 2.5 0 0 1 7.5 6H9V4.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L9.41 8.658A.25.25 0 0 1 9 8.466V7H7.5A1.5 1.5 0 0 0 6 8.5V11H5z"/>
-                  <path fill-rule="evenodd" d="M6.95.435c.58-.58 1.52-.58 2.1 0l6.515 6.516c.58.58.58 1.519 0 2.098L9.05 15.565c-.58.58-1.519.58-2.098 0L.435 9.05a1.48 1.48 0 0 1 0-2.098zm1.4.7a.495.495 0 0 0-.7 0L1.134 7.65a.495.495 0 0 0 0 .7l6.516 6.516a.495.495 0 0 0 .7 0l6.516-6.516a.495.495 0 0 0 0-.7L8.35 1.134Z"/>
-                </svg>
-              </span>
-              Itinéraire
-            </a>
-          </div>
-        </div>
+    const card = this.officeCard;
+    card.replaceChildren();
 
-        <hr>
+    const title = document.createElement("h3");
+    title.textContent = officeInfo.nom_gsr || "Guichet social régional";
+    card.appendChild(title);
 
-        <div class="flex">
-          <div class="info-value">
-            ${this.escapeHtml(officeInfo.numero_telephone)}
-          </div>
-          <div class="info-value">
-            <a href="tel:${this.escapeHtml(officeInfo.numero_telephone)}">
-              <span class="icon">
-                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-telephone" viewBox="0 0 16 16" aria-hidden="true">
-                  <path d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.6 17.6 0 0 0 4.168 6.608 17.6 17.6 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.68.68 0 0 0-.58-.122l-2.19.547a1.75 1.75 0 0 1-1.657-.459L5.482 8.062a1.75 1.75 0 0 1-.46-1.657l.548-2.19a.68.68 0 0 0-.122-.58zM1.884.511a1.745 1.745 0 0 1 2.612.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.68.68 0 0 0 .178.643l2.457 2.457a.68.68 0 0 0 .644.178l2.189-.547a1.75 1.75 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.6 18.6 0 0 1-7.01-4.42 18.6 18.6 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877z"/>
-                </svg>
-              </span>
-              Appeler
-            </a>
-          </div>
-        </div>
+    const info = document.createElement("div");
+    info.className = "office-info";
+    card.appendChild(info);
 
-        <hr>
+    // Address + directions
+    const address = this.createInfoValue();
+    address.append(
+      officeInfo.adresse,
+      document.createElement("br"),
+      officeInfo.localite,
+      document.createElement("br")
+    );
+    info.appendChild(
+      this.createFlexRow(
+        address,
+        this.createInfoValue(
+          this.createLink(this.safeUrl(officeInfo.google_maps), ICON_DIRECTIONS, "Itinéraire", false)
+        )
+      )
+    );
+    info.appendChild(document.createElement("hr"));
 
-        <div class="flex">
+    // Phone
+    const phone = this.createInfoValue();
+    phone.textContent = officeInfo.numero_telephone;
+    info.appendChild(
+      this.createFlexRow(
+        phone,
+        this.createInfoValue(
+          this.createLink(this.telUrl(officeInfo.numero_telephone), ICON_PHONE, "Appeler", false, { newTab: false })
+        )
+      )
+    );
+    info.appendChild(document.createElement("hr"));
 
-          <div class="info-value">
-            <a href="${this.escapeHtml(officeInfo.form_prise_contact)}" target="_blank" rel="noopener noreferrer">
-              <span class="icon">
-                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-envelope" viewBox="0 0 16 16" aria-hidden="true">
-                  <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.383-4.708 2.825L15 11.105zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741M1 11.105l4.708-2.897L1 5.383z"/>
-                </svg>
-                Nous écrire
-              </span>
-            </a>
-          </div>
+    // Contact form + informations
+    info.appendChild(
+      this.createFlexRow(
+        this.createInfoValue(
+          this.createLink(this.safeUrl(officeInfo.form_prise_contact), ICON_ENVELOPE, "Nous écrire", true)
+        ),
+        this.createInfoValue(
+          this.createLink(this.safeUrl(officeInfo.informations), ICON_INFO, "Informations et horaires", true)
+        )
+      )
+    );
+    info.appendChild(document.createElement("hr"));
 
-          <div class="info-value">
-            <a href="${this.escapeHtml(officeInfo.informations)}" target="_blank" rel="noopener noreferrer">
-              <span class="icon">
-                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-info-circle" viewBox="0 0 16 16" aria-hidden="true">
-                  <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
-                  <path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0"/>
-                </svg>
-                Informations et horaires
-              </span>
-            </a>
-          </div>
-
-        </div>
-      </div>
-    `;
+    // Social benefits request
+    const demandeLink = this.createLink(
+      this.safeUrl(officeInfo.demande),
+      ICON_FILE,
+      "Commencer une demande de prestations sociales",
+      true,
+      { rel: "noopener noreferrer external" }
+    );
+    const hint = document.createElement("span");
+    hint.className = "visually-hidden";
+    hint.textContent = "(ouvre un site externe dans un nouvel onglet)";
+    demandeLink.appendChild(hint);
+    const demande = this.createInfoValue(demandeLink);
+    demande.classList.add("full-width");
+    info.appendChild(demande);
 
     this.officeCard.classList.remove("hidden");
   }
@@ -437,10 +460,60 @@ class SitnGsrSearch extends HTMLElement {
     this.errorContainer.classList.add("hidden");
   }
 
-  private escapeHtml(text: string): string {
+  private createFlexRow(...children: HTMLElement[]): HTMLDivElement {
+    const row = document.createElement("div");
+    row.className = "flex";
+    row.append(...children);
+    return row;
+  }
+
+  private createInfoValue(...children: Node[]): HTMLDivElement {
     const div = document.createElement("div");
-    div.textContent = text;
-    return div.innerHTML;
+    div.className = "info-value";
+    div.append(...children);
+    return div;
+  }
+
+  /**
+   * Builds a link with an icon. `iconSvg` must be a trusted constant:
+   * it is the only markup parsed as HTML in the office card.
+   */
+  private createLink(
+    href: string,
+    iconSvg: string,
+    label: string,
+    labelInsideIcon: boolean,
+    options: { newTab?: boolean; rel?: string } = {}
+  ): HTMLAnchorElement {
+    const { newTab = true, rel = "noopener noreferrer" } = options;
+    const link = document.createElement("a");
+    link.href = href;
+    if (newTab) {
+      link.target = "_blank";
+      link.rel = rel;
+    }
+    const icon = document.createElement("span");
+    icon.className = "icon";
+    icon.innerHTML = iconSvg;
+    link.appendChild(icon);
+    (labelInsideIcon ? icon : link).append(label);
+    return link;
+  }
+
+  /** Returns the URL only if it uses an allowed scheme, "#" otherwise. */
+  private safeUrl(url: string, allowedProtocols: string[] = ["https:"]): string {
+    try {
+      const parsed = new URL(url, window.location.href);
+      return allowedProtocols.includes(parsed.protocol) ? parsed.href : "#";
+    } catch {
+      return "#";
+    }
+  }
+
+  /** Builds a tel: URL keeping only digits and a leading "+". */
+  private telUrl(phone: string): string {
+    const cleaned = phone.replace(/[^\d+]/g, "").replace(/(?!^)\+/g, "");
+    return cleaned ? `tel:${cleaned}` : "#";
   }
 
   disconnectedCallback(): void {
@@ -450,7 +523,7 @@ class SitnGsrSearch extends HTMLElement {
     if (this.abortController) {
       this.abortController.abort();
     }
-    document.removeEventListener("click", this.handleDocumentClick.bind(this));
+    document.removeEventListener("click", this.boundDocumentClick);
   }
 }
 
