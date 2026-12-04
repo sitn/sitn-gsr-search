@@ -329,8 +329,7 @@ class SitnGsrSearch extends HTMLElement {
       adresse: properties.adresse.split(" - ")[0] || properties.adresse,
       localite: properties.adresse.split(" - ")[1] || "",
       google_maps: properties.google_maps || "",
-      demande:
-        "https://enquetesv4.ne.ch/SurveyServer/s/SASOPub/eFormulaireDPS/questionnaire.htm",
+      demande: "https://www.ne.ch/iDPS",
     };
 
     const hasValidInfo = Object.entries(officeInfo).some(
